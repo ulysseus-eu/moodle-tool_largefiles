@@ -1,0 +1,89 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template tool_largefiles/monthly_report
+
+    HTML body of the monthly large files report, sent by email.
+
+    Context variables required for this template:
+    * summary - One sentence summary
+    * hasfiles - Whether any file is above the threshold
+    * bycomponent - List of component, files, size
+    * top - List of filename, size, location, component
+    * reporturl - Link to the report page
+
+    Example context (json):
+    {
+        "summary": "12 files of 100 MB or more use 3.2 GB (2.9 GB on disk once duplicates are counted once). 2 of them (450 MB) were added in the last month.",
+        "hasfiles": true,
+        "bycomponent": [
+            {"component": "backup", "files": 8, "size": "2.5 GB"},
+            {"component": "mod_resource", "files": 4, "size": "700 MB"}
+        ],
+        "top": [
+            {"filename": "backup-moodle2-course-12.mbz", "size": "1.1 GB", "location": "Course: Physics 101", "component": "backup / automated"}
+        ],
+        "reporturl": "https://example.com/admin/tool/largefiles/index.php"
+    }
+}}
+<p>{{summary}}</p>
+{{#hasfiles}}
+<h3>{{#str}} monthlyreportbycomponent, tool_largefiles {{/str}}</h3>
+<table border="1" cellpadding="4" cellspacing="0">
+    <thead>
+        <tr>
+            <th>{{#str}} component, tool_largefiles {{/str}}</th>
+            <th>{{#str}} files {{/str}}</th>
+            <th>{{#str}} size, tool_largefiles {{/str}}</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#bycomponent}}
+        <tr>
+            <td>{{component}}</td>
+            <td>{{files}}</td>
+            <td>{{size}}</td>
+        </tr>
+        {{/bycomponent}}
+    </tbody>
+</table>
+<h3>{{#str}} monthlyreporttop, tool_largefiles {{/str}}</h3>
+<table border="1" cellpadding="4" cellspacing="0">
+    <thead>
+        <tr>
+            <th>{{#str}} size, tool_largefiles {{/str}}</th>
+            <th>{{#str}} filename, core_repository {{/str}}</th>
+            <th>{{#str}} location, tool_largefiles {{/str}}</th>
+            <th>{{#str}} component, tool_largefiles {{/str}}</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#top}}
+        <tr>
+            <td>{{size}}</td>
+            <td>{{filename}}</td>
+            <td>{{location}}</td>
+            <td>{{component}}</td>
+        </tr>
+        {{/top}}
+    </tbody>
+</table>
+{{/hasfiles}}
+{{^hasfiles}}
+<p>{{#str}} nofiles, tool_largefiles {{/str}}</p>
+{{/hasfiles}}
+<p><a href="{{reporturl}}">{{#str}} pluginname, tool_largefiles {{/str}}</a></p>
