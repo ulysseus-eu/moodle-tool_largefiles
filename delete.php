@@ -31,8 +31,8 @@ require_once($CFG->libdir . '/adminlib.php');
 $id = required_param('id', PARAM_INT);
 $confirm = optional_param('confirm', 0, PARAM_BOOL);
 
-admin_externalpage_setup('tool_largefiles', '', ['id' => $id], new moodle_url('/admin/tool/largefiles/delete.php'),
-    ['pagelayout' => 'admin']);
+$pageurl = new moodle_url('/admin/tool/largefiles/delete.php');
+admin_externalpage_setup('tool_largefiles', '', ['id' => $id], $pageurl, ['pagelayout' => 'admin']);
 require_capability('tool/largefiles:delete', context_system::instance());
 
 $returnurl = new moodle_url('/admin/tool/largefiles/index.php');
@@ -52,8 +52,8 @@ echo manager::render_file_details($file);
 if ($file->get_component() === 'backup') {
     echo $OUTPUT->notification(get_string('deletewarningbackup', 'tool_largefiles'), notification::NOTIFY_WARNING);
 } else if (!($file->get_component() === 'user' && $file->get_filearea() === 'draft')) {
-    echo $OUTPUT->notification(get_string('deletewarning', 'tool_largefiles', s($file->get_component())),
-        notification::NOTIFY_WARNING);
+    $warning = get_string('deletewarning', 'tool_largefiles', s($file->get_component()));
+    echo $OUTPUT->notification($warning, notification::NOTIFY_WARNING);
 }
 
 echo $OUTPUT->confirm(

@@ -43,41 +43,41 @@
 <p>{{summary}}</p>
 {{#hasfiles}}
 <h3>{{#str}} monthlyreportbycomponent, tool_largefiles {{/str}}</h3>
-<table border="1" cellpadding="4" cellspacing="0">
+<table style="border-collapse: collapse;">
     <thead>
         <tr>
-            <th>{{#str}} component, tool_largefiles {{/str}}</th>
-            <th>{{#str}} files {{/str}}</th>
-            <th>{{#str}} size, tool_largefiles {{/str}}</th>
+            <th style="border: 1px solid #999; padding: 4px; text-align: left;">{{#str}} component, tool_largefiles {{/str}}</th>
+            <th style="border: 1px solid #999; padding: 4px; text-align: left;">{{#str}} files {{/str}}</th>
+            <th style="border: 1px solid #999; padding: 4px; text-align: left;">{{#str}} size, tool_largefiles {{/str}}</th>
         </tr>
     </thead>
     <tbody>
         {{#bycomponent}}
         <tr>
-            <td>{{component}}</td>
-            <td>{{files}}</td>
-            <td>{{size}}</td>
+            <td style="border: 1px solid #999; padding: 4px;">{{component}}</td>
+            <td style="border: 1px solid #999; padding: 4px;">{{files}}</td>
+            <td style="border: 1px solid #999; padding: 4px;">{{size}}</td>
         </tr>
         {{/bycomponent}}
     </tbody>
 </table>
 <h3>{{#str}} monthlyreporttop, tool_largefiles {{/str}}</h3>
-<table border="1" cellpadding="4" cellspacing="0">
+<table style="border-collapse: collapse;">
     <thead>
         <tr>
-            <th>{{#str}} size, tool_largefiles {{/str}}</th>
-            <th>{{#str}} filename, core_repository {{/str}}</th>
-            <th>{{#str}} location, tool_largefiles {{/str}}</th>
-            <th>{{#str}} component, tool_largefiles {{/str}}</th>
+            <th style="border: 1px solid #999; padding: 4px; text-align: left;">{{#str}} size, tool_largefiles {{/str}}</th>
+            <th style="border: 1px solid #999; padding: 4px; text-align: left;">{{#str}} filename, core_repository {{/str}}</th>
+            <th style="border: 1px solid #999; padding: 4px; text-align: left;">{{#str}} location, tool_largefiles {{/str}}</th>
+            <th style="border: 1px solid #999; padding: 4px; text-align: left;">{{#str}} component, tool_largefiles {{/str}}</th>
         </tr>
     </thead>
     <tbody>
         {{#top}}
         <tr>
-            <td>{{size}}</td>
-            <td>{{filename}}</td>
-            <td>{{location}}</td>
-            <td>{{component}}</td>
+            <td style="border: 1px solid #999; padding: 4px;">{{size}}</td>
+            <td style="border: 1px solid #999; padding: 4px;">{{filename}}</td>
+            <td style="border: 1px solid #999; padding: 4px;">{{location}}</td>
+            <td style="border: 1px solid #999; padding: 4px;">{{component}}</td>
         </tr>
         {{/top}}
     </tbody>

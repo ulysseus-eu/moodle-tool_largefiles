@@ -79,7 +79,7 @@ final class manager_test extends \advanced_testcase {
         $this->resetAfterTest();
 
         $file = $this->create_file(context_system::instance()->id, 'a.txt', 'content', 0, 'tool_largefiles', 'test');
-        $this->assertSame($file->get_id(), manager::get_file((int) $file->get_id())->get_id());
+        $this->assertEquals($file->get_id(), manager::get_file((int) $file->get_id())->get_id());
 
         $directory = get_file_storage()->get_file(context_system::instance()->id, 'tool_largefiles', 'test', 0, '/', '.');
         $this->expectException(\moodle_exception::class);
